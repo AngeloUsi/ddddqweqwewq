@@ -19,14 +19,14 @@
         <a href="{{ route('employee.create') }}" class="btn btn-info">Add New Employee</a>
         <div class="row">
 
-       
+
                 <div class="card-head">
-                     
+
                 </div>
 
                 <div class="card-body">
 
-                    
+
 
                     <table class="table table-bordered table-stiped fs-1 text-black">
 
@@ -43,36 +43,36 @@
                         </thead>
 
                         <tbody  >
-                            @foreach ($employees)
+                            @foreach ($employees as $item)
                             <tr>
-                                
-                                <td class="">{{$items}}</td>
-                                <td>{{$items}}</td>
-                                <td>{{$items}}</td>
-                                <td>{{$items}}</td>
-                                <td>{{$items}}</td>
-                                <td>{{$items}}</td>
-                                <td>{{$items}}</td>
-                                {{-- <td> 
-                                    <span class="badge bg-success"><a href="{{  route('employee.edit')}}" class="btn btn-success mx-3  "><h5>Edit</h5></a></span>
+
+                                <td class="">{{$item->id}}</td>
+                                <td>{{$item->fname}}</td>
+                                <td>{{$item->lname}}</td>
+                                <td>{{$item->midname}}</td>
+                                <td>{{$item->age}}</td>
+                                <td>{{$item->address}}</td>
+                                <td>{{$item->zip}}</td>
+                                 <td>
+                                    <span class="badge bg-success"><a href="{{  route('employee.edit', $item->id) }}" class="btn btn-success mx-3  "><h5>Edit</h5></a></span>
                                 </td>
-                                <td> 
-                                    
-                                <span class="badge bg-danger"><a href="{{  route('employee.delete')}}" class="m-3 p-lg-5"><h5>Delete</h5></a></span>
-                                </td> --}}
-                                
+                                <td>
+
+                                <span class="badge bg-danger"><a href="{{  route('employee.delete', $item->id) }}" class="m-3 p-lg-5"><h5>Delete</h5></a></span>
+                                </td>
+
                             </tr>
                             @endforeach
                         </tbody>
 
                     </table>
                 </div>
-                    
+
 
                 <div class="card-footer">
-                    
+
                 </div>
-             
+
 
             <!-- /.row -->
         </div><!-- /.container-fluid -->
